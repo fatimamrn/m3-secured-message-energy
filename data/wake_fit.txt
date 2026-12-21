@@ -1,0 +1,10 @@
+m3-109: rates 5 10 20 40 Hz, 12 woken parts; E =  25.53 uJ per wake-up; P0  28.538 mW against plain STOP  28.468 mW (gap +0.071 mW); largest distance to the line 0.018 mW
+m3-123: fewer than 3 rates, left out
+m3-151: rates 5 10 20 40 Hz, 12 woken parts; E =  23.97 uJ per wake-up; P0  30.657 mW against plain STOP  30.497 mW (gap +0.160 mW); largest distance to the line 0.009 mW
+m3-205: rates 5 10 20 40 Hz, 12 woken parts; E =  22.10 uJ per wake-up; P0  28.468 mW against plain STOP  28.307 mW (gap +0.160 mW); largest distance to the line 0.008 mW
+m3-231: rates 5 10 20 40 Hz, 12 woken parts; E =  23.57 uJ per wake-up; P0  27.383 mW against plain STOP  27.360 mW (gap +0.023 mW); largest distance to the line 0.013 mW
+
+over 4 nodes (one value per node): mean, SD, 95 % half-width
+  energy of one wake-up            23.791 uJ  SD  1.409  +/-  2.243
+  gap P0 - plain STOP               0.103 mW  SD  0.068  +/-  0.109
+  largest distance to the line      0.012 mW  SD  0.005  +/-  0.007

@@ -1,0 +1,43 @@
+# algorithms built into the interface: all five, unless the application names fewer
+AEAD_ALGS ?= aes128_ccm aes256_ccm ascon ascon_masked chacha20_poly1305
+
+# AES under CCM: RIOT's own (riot, the default) or the Cortex-M3 assembly of cortexm-AES
+# (cm3, firmware/common/aes_cm3)
+AES_IMPL ?= riot
+ifeq (,$(filter riot cm3,$(AES_IMPL)))
+  $(error set AES_IMPL to riot or cm3)
+endif
+ifneq (,$(filter aes128_ccm aes256_ccm,$(AEAD_ALGS)))
+  USEMODULE += cipher_modes
+  ifeq (cm3,$(AES_IMPL))
+    USEMODULE += aes_cm3
+  endif
+endif
+ifneq (,$(filter aes128_ccm,$(AEAD_ALGS)))
+  USEMODULE += crypto_aes_128
+endif
+ifneq (,$(filter aes256_ccm,$(AEAD_ALGS)))
+  USEMODULE += crypto_aes_256
+endif
+# the three Ascon versions contain ARM assembly: none of them on native
+ifneq (native,$(CPU))
+  ifneq (,$(filter ascon,$(AEAD_ALGS)))
+    # the fast Ascon was picked by measurement on the M3, so the application names it
+    ifeq (,$(filter armv7m bi32_armv7m,$(ASCON_FAST)))
+      $(error set ASCON_FAST to armv7m or bi32_armv7m)
+    endif
+    USEMODULE += ascon_$(ASCON_FAST)
+  endif
+  ifneq (,$(filter ascon_masked,$(AEAD_ALGS)))
+    USEMODULE += ascon_masked
+  endif
+endif
+# masks of the masked Ascon come from Fortuna (firmware/common/mask_pool)
+ifneq (,$(filter ascon_masked,$(AEAD_ALGS)))
+  USEMODULE += prng_fortuna
+endif
+ifneq (,$(filter chacha20_poly1305,$(AEAD_ALGS)))
+  USEPKG += monocypher
+endif
+# crypto_secure_wipe
+USEMODULE += crypto

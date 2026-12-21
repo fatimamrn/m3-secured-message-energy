@@ -1,0 +1,3 @@
+# the application includes ratchet.h from here
+USEMODULE_INCLUDES_ratchet := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_ratchet)

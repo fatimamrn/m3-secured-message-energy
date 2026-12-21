@@ -1,0 +1,4 @@
+# FlashDB key-value store on an MTD device (RIOT package, tested by tests/pkg/flashdb_mtd)
+USEPKG += flashdb
+USEMODULE += flashdb_mtd
+USEMODULE += flashdb_kvdb

@@ -1,0 +1,6 @@
+# Fortuna (with its AES and SHA-256) is built by RIOT for the prng_fortuna backend of
+# random_bytes(), which also gives the seed
+USEMODULE += prng_fortuna
+USEMODULE += random
+# crypto_secure_wipe
+USEMODULE += crypto

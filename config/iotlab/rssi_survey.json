@@ -1,0 +1,29 @@
+{
+    "consumption": null,
+    "nodearch": "m3",
+    "power": "dc",
+    "profilename": "rssi_survey",
+    "radio": {
+        "channels": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+        ],
+        "mode": "rssi",
+        "num_per_channel": 10,
+        "period": 1
+    }
+}

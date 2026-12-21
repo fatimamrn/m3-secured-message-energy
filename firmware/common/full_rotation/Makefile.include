@@ -1,0 +1,3 @@
+# the application includes full_rotation.h from here
+USEMODULE_INCLUDES_full_rotation := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_full_rotation)

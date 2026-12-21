@@ -1,0 +1,4 @@
+iotlabcli==3.3.2
+numpy==2.5.5
+PyYAML==6.0.4
+scipy==1.18.1

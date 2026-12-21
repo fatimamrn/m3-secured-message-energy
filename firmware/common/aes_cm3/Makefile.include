@@ -1,0 +1,4 @@
+# aes_cm3.h for the aead module, and the module folder itself for the .S files, which
+# include "aes/target/CM3_1T/CM3_1T_AES_common.inc" from the root of their repository
+USEMODULE_INCLUDES_aes_cm3 := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_aes_cm3)

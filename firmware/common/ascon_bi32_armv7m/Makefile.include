@@ -1,0 +1,3 @@
+# the application includes crypto_aead.h from here
+USEMODULE_INCLUDES_ascon_bi32_armv7m := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_ascon_bi32_armv7m)
