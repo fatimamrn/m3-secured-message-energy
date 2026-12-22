@@ -1,17 +1,11 @@
 /*
  * Board power in STOP mode, next to RIOT's idle (Sleep mode).
- *
  * Every other energy result here is a power above RIOT's idle: the CPU waits for an interrupt
  * in Sleep mode with its clocks running, and the radio is in SLEEP. A sensor that sleeps
  * a long time between two messages would use STOP mode instead, where the PLL, the HSE
  * oscillator and the clocks of the 1.8 V domain are off. This firmware shows both levels
  * on the same node: idle parts (as in the energy firmwares) and STOP parts alternate,
  * every STOP part between two idle parts. The RTC alarm ends each STOP part.
- *
- * Output lines, printed when each part starts:
- *   "sb;<build>;idle;<k>"   k from 0 to RUNS
- *   "sb;<build>;stop;<k>"   k from 1 to RUNS
- * then "STOP DONE".
  */
 #include <stdbool.h>
 #include <stdio.h>

@@ -4,16 +4,7 @@ firmware/stop_bench alternates idle parts (RIOT's idle: Sleep mode, radio in SLE
 reference of every other energy result) and STOP parts, each STOP part between two idle
 parts. The two levels are far apart, so each trace is cut where the power crosses
 half-way between them, and the serial lines only check that each node shows its STOP
-parts. Each part loses 5 % of its length at both ends, as in scripts/energy_oml.py. For
-each STOP part: the mean power of the idle parts just before and just after it, the mean
-power of the STOP part, and the gap between the two. Over the nodes (one mean per node):
-mean, standard deviation and 95 % interval with Student's t.
-
-Why the gap matters: an action that runs between two STOP sleeps costs, above STOP, its
-energy above Sleep plus gap x T_op. The correction is printed for every configuration of
-the cost table (T_op is t_message_us in data/costs.csv).
-
-usage: python scripts/stop_power.py <results/..._stop_m3> [--trim 0.05]
+parts. Each part loses 5 % of its length at both ends, as in scripts/energy_oml.py. 
 """
 import argparse
 import csv
@@ -115,7 +106,6 @@ def main():
             extra = gap_w * float(row["t_message_us"])
             print(f"  {row['profile']} {row['setting']}: {e:7.1f} uJ above Sleep, +{extra:6.1f} uJ "
                   f"({extra / e:5.1%}) over T_op {float(row['t_message_us']) / 1e3:6.2f} ms")
-
 
 if __name__ == "__main__":
     main()

@@ -42,53 +42,8 @@ The measurements ran on the M3 nodes of the FIT IoT-LAB testbed in Grenoble: STM
 Radio settings: R1 +3 dBm, R2 0 dBm, R3 0 dBm with 4 messages per radio wake-up, R4 -7 dBm
 with 8. Payload classes (message + associated data): small 16 + 25 bytes, medium 80 + 25,
 large 1224 + 40.
-
-## Recomputing the numbers of the article
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/article_numbers.py all
-```
-
-This reads `data/` only, prints the report and writes its tables to `out/`: the actions
-that another action dominates, the cheapest TX power per link quality, the long events next
-to the latency bounds of IEEE 802.15 TG6, the shares of a message's energy above idle and
-above STOP mode, and the messages with the Cortex-M3 assembly AES.
-
-## Running the measurements
-
-What you need:
-
-- RIOT 2026.10. The Makefiles look for it in `$HOME/tools/RIOT`; otherwise set `RIOTBASE`.
-- Docker: the firmware is built with `BUILD_IN_DOCKER=1`, in the build image of that RIOT
-  release.
-- Python 3.12 and the packages of `requirements.txt`, in `.venv/` at the root (as above).
-- An IoT-LAB account: `iotlab-auth` (it writes `~/.iotlabrc`), SSH access to the Grenoble
-  frontend with your login in `~/.ssh/config`, and the consumption profile of the runs saved
-  on the account:
-  `iotlab-profile addm3 -n profile_consumption -p dc -current -voltage -power -period 8244 -avg 4`.
-
-Run the scripts from the root. Each run writes to `results/<date>_<name>/`, which git does
-not keep.
-
-1. Cycles: `scripts/run_bench_m3.sh` (`scripts/compiler_check.py` compares -Os, -O2 and
-   -O3); the assembly AES: `scripts/run_bench_aes_cm3_m3.sh`, then `scripts/aes_cm3_cycles.py`.
-2. Part B: `BENCH=results/<date>_bench_m3/cycles scripts/run_campaign_crypto_m3.sh`, and
-   again with `AES_IMPL=cm3` for the assembly AES.
-3. Part A: `scripts/run_campaign_radio_rounds.sh`, then `scripts/campaign_radio_stats.py`
-   and `scripts/campaign_sum_check.py`.
-4. Cost table and dominance: `scripts/cost_table.py`, then `scripts/catalog.py`.
-5. STOP mode and wake-up: `scripts/run_stop_m3.sh`, `scripts/run_wake_m3.sh`, then
-   `scripts/wake_fit.py`.
-6. Links: `scripts/run_traces_m3.sh` for T1 (which pairs of nodes hear each other) and T2
-   (24-hour traces), `scripts/run_t3_m3.sh` for the T3 rounds (message loops on links of
-   every quality), `scripts/fetch_traces_m3.sh <results folder>` after each, then
-   `scripts/t4_outputs.py` for T4 (cost of one radio try, check of the cost model of
-   `scripts/link_cost.py`). The kinds test: `KINDS=1 scripts/run_traces_m3.sh`, then
-   `scripts/kinds_check.py`.
-
-The energy of one action is (mean power during a loop of the action - mean power of the
-idle parts around it) x mean time of one action (`scripts/energy_oml.py`).
+ 
+ 
 
 ## Data
 

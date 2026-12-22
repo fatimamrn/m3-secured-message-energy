@@ -1,41 +1,5 @@
 """Energy of one action from IoT-LAB power traces.
 
-Method: in each run of the energy firmware the node
-stays idle, runs the action in a loop without pause, then stays idle again. The idle
-parts give the reference power and the loop gives the load power, on the same node and
-in the same run. The energy of one action is (P_load - P_idle) x T_op, T_op being the
-mean time of one action measured on the node: the delta power method of Gillot et al.
-2026 (equation 1). Each part loses 5 % of its length at both ends (start and stop
-transients, and the uncertainty on where each part starts); the result is also computed
-with half and twice that trim to show that it does not depend on that choice. Over the
-runs of one configuration: mean, standard deviation and 95 % confidence interval with
-Student's t.
-
-The times of the manifest come from the serial lines, put on the trace clock with an
-offset measured over ssh, which is good to about one second (seen in the energy pilot
-and in part B). So each trace is first put on its own power steps: the time
-between the steps (where the power crosses half-way between idle and loop) and the loop
-starts and ends of the manifest. The two clocks also drift, about 0.17 s per hour (part
-B), so with at least 4 steps a straight line through these times is used (least
-squares), and the median with fewer. Each step is read from its idle side: the first
-sample past half-way coming from the idle part, before the loop for its start and after
-it for its end, because a loop may pause for a few samples (seen in part A) and an
-idle part does not. The line is not used, and said so, if the steps are
-fewer than 2 or spread over more than 0.3 s around it (largest minus smallest distance).
-The shift, the drift and the spread are printed.
-
-Input: a CSV manifest with one line per run and the header
-  config,run,oml,idle1_start,idle1_end,load_start,load_end,idle2_start,idle2_end,t_op_s,bytes
-times in seconds on the clock of the power trace (idle2 may be left empty), t_op_s the
-mean time of one action in seconds, bytes the message bytes of one action; more columns
-(such as the node) are allowed. The interval treats the runs as independent, which holds
-with one run per node (several runs on one node: scripts/energy_pilot.py).
-
-With --runs-csv, the energy of each run (each line of the manifest) is also written, for
-the analyses that keep the nodes apart (step T3: one link per sensor).
-
-usage: python scripts/energy_oml.py <manifest.csv> [--csv out.csv] [--runs-csv runs.csv]
-       [--trim 0.05] [--no-align]
 """
 import argparse
 import csv
@@ -116,10 +80,10 @@ def step(t, p, when, mid, upward, before=STEP_WINDOW_S, after=STEP_WINDOW_S, las
 
 
 def steps(t, p, row, trim):
-    """Power steps at the start and at the end of the loop of one run, minus the manifest
-    times (s). Each search stays within 90 % of the parts on both sides of the step, and
-    within STEP_WINDOW_S, so it never reaches the next step. Both are read from the idle
+    """Power steps at the start and at the end of the loop of one run, minus the manifest times. 
+    Each search stays within 90 % of the parts on both sides of the step, andwithin STEP_WINDOW_S, so it never reaches the next step. Both are read from the idle
     side: the loop may pause for a few samples (seen in part A), the idle part does not."""
+
     p_idle, p_load, _ = run_energy(t, p, row, trim)
     mid, up = (p_idle + p_load) / 2, p_load > p_idle
     l0, l1 = float(row["load_start"]), float(row["load_end"])
@@ -131,10 +95,6 @@ def steps(t, p, row, trim):
 
 
 def trace_shift(t, p, rows, trim):
-    """Correction that puts the manifest times of one trace on its power steps, as
-    (t0, shift at t0, drift in s per s), with the number of steps found and their spread
-    around the correction (largest minus smallest distance); no correction (shift 0) when
-    the steps are fewer than 2 or spread over more than MAX_STEP_SPREAD_S."""
     found = []
     for row in rows:
         when = (float(row["load_start"]), float(row["load_end"]))

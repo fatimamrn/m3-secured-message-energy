@@ -9,9 +9,7 @@
 #  3. the power traces and the serial output fetched, then scripts/wake_power.py.
 # If the PC is off at the end, the experiment ends by itself and its files stay on the
 # frontend, to be fetched later.
-# Output: results/<date>_wake_m3<SUFFIX>.
-# usage: NODES="105 109 123 131 231" [WARMUP_S=300 IDLE_S=10 STOP_S=40 HZ_A=5 HZ_B=20 RUNS=3]
-#        [SUFFIX=_10_40hz] scripts/run_wake_m3.sh
+
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 NODES=${NODES:?give NODES, such as "105 109 123 131 231"}

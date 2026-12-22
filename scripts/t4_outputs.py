@@ -1,56 +1,6 @@
 """Step T4 of the link tests: what is needed to give a message its cost on links of every
 quality, hour by hour, and the check of the cost model of scripts/link_cost.py.
 
-Reads the results of T2 (folder T2 below: traces.csv, links.csv) and of the T3 rounds
-(folders T3: t3_loops.csv, manifest.csv), the cost table of part A and the parts of part
-B (data/costs.csv, data/costs_parts.csv), and writes to out/:
-1. link_traces.csv.gz: the windows of T2 (the 24 links of T1 for 24
-   hours, windows of 6 summaries of 10 s, about a minute), one line per link and window,
-   the six probe kinds side by side: TX power +3, 0 and -7 dBm (settings R1, R2 and R3,
-   R4) and frames of 40 bytes (a sealed small message) and 104 bytes (a sealed medium
-   message, or a fragment of a large one); for each, the probes sent (those CSMA-CA
-   refused taken out), the probes received and their mean RSSI. Times on the real clock:
-   the serial lines carry the frontend's clock, which was 219.3 to 223.7 s behind the
-   PC's around T2 (clock.txt of the T3 folders, read before, between and after the
-   rounds), so the windows are moved by FRONTEND_MINUS_REAL_S and are right within
-   about 2 s; local time of Grenoble (Europe/Paris) and its hour.
-2. link_hourly.csv: per link, power, frame length and hour of the day,
-   the delivery over the windows of that hour, the spread of the windows (10th, 50th and
-   90th percentiles of their delivery) and the mean RSSI.
-3. radio_try_costs.csv: the cost of one try (scripts/link_cost.py) for
-   each radio setting and frame length, from the T3 loops on perfect links (no frame
-   without ACK and a time per message within 0.5 % of the fastest loop of the
-   configuration, so no retransmission) and on dead links (every frame without ACK after
-   its 5 tries: one frame tried 5 times per message). Each node counts once (the mean of
-   its loops), then the mean over the nodes.
-   - 40-byte frames (small messages, one frame): perfect E_p = C + e_ok, dead
-     E_d = C + 5 e_fail. A failed try waits 864 us for its ACK, a good one gets it in
-     544 us; with e_ok = e_fail (the 104-byte frames show them within a few percent),
-     e = (E_d - E_p) / 4.
-   - 104-byte frames: on a perfect link a large message (13 fragments of 100 or 101
-     payload bytes) and a medium one (one frame of 104 bytes) differ by the sealing of
-     1224 against 80 bytes (part B, Ascon-AEAD128 of P2) and 12 frames:
-     e_ok = (E_large - E_medium - dE_sealing) / 12, on the nodes with perfect loops of
-     both classes; on a dead link a medium message costs E_medium - e_ok + 5 e_fail. The
-     dead large message (its first fragment tried 5 times) is left to check them.
-   Times the same way, with the sealing times of part B. The perfect-link and dead-link
-   values of each configuration (energy, time, nodes, loops) go to t3_reference.csv.
-4. link_cost_check.csv: the model against the T3 loops,
-   (a) on the links in between (some frames without ACK, not all), with each loop's own
-       try success p (from its frames without ACK, scripts/t3_check.py) and the T3
-       perfect-link values: the model alone. Only loops with at least MIN_NO_ACK frames
-       without ACK: below, q is known within more than a third and one burst of losses
-       (5 tries failing together, which independent tries make very rare) decides it;
-       those loops are listed with their time against the perfect link's;
-   (b) on every loop of the two T3 rounds (links of T2), with p from the T2 windows of the
-       same link at the same time of day one day before (+-15 min), the cost of each
-       window averaged, and the cost table of part A: the model fed with day-old traces.
-       Round 1 started when T2 ended, so that time of day falls in T2's first
-       hours; p from T2's last 30 minutes, just before round 1, is given too. For the
-       loops with few or no frames without ACK, p from T3 is printed as it is (or 1).
-The checks are printed (scripts/t4_outputs.py > out/t4_check.txt).
-
-usage: python scripts/t4_outputs.py
 """
 import csv
 import gzip

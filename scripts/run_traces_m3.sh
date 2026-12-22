@@ -1,48 +1,4 @@
-#!/usr/bin/env bash
-# Link tests T1 and T2: one
-# experiment of links between free Grenoble M3 nodes, a sensor sending probes and gateways
-# listening to it, each sensor on its own quiet channel:
-#  1. links chosen from the alive nodes and their positions (IoT-LAB API), either
-#     - pairs (one gateway per sensor), one near each target distance of DISTS (metres),
-#       the nodes of different pairs 3 m apart at least; or
-#     - groups (GW > 0): NS sensors, each heard by GW gateways placed DMIN to DMAX metres
-#       from it, spread over that range; the sensors of different groups SEP metres apart
-#       at least; all the gateways of a group listen to its probes on its channel (they
-#       share one address and no ACK is asked, so they do not disturb each other);
-#     with SAME_Z=1, both ends of a link at the same height (within 0.5 m), so that no
-#     floor or ceiling lies between them;
-#     or, with LINKS=<pairs_channels.txt of an earlier run>, the links of that run on the
-#     same channels (T2 follows the links found by T1), each kept if both its nodes are
-#     free and none is in EXCLUDE (so that the links can be split between experiments);
-#  2. channel survey on the control nodes (as in part A, scripts/channel_survey.py), not
-#     with LINKS;
-#  3. firmware/link_traces built in Docker for each channel, sensor and gateway (with
-#     LINKS, compared with the firmwares of the earlier run); or, with ELF=<elf folder of
-#     an earlier run>, its files, checked against the sha256.txt next to that folder (the
-#     same code gives the same binaries; T2 runs the very files of T1);
-#  4. the experiment, with the serial output recorded on the frontend by
-#     scripts/iotlab_serial_script.sh (IoT-LAB Run Script): gateways flashed first, then
-#     the sensors, which send probes until the experiment ends;
-#  5. after RUN_S seconds of probes, the experiment stopped, and scripts/fetch_traces_m3.sh
-#     (serial output fetched from the frontend and checked, scripts/traces_check.py).
-# With DETACH=1 the script ends once the probes flow, and the experiment goes on by itself
-# until its planned end (RUN_S seconds of probes plus a 15-minute margin, all recorded):
-# the PC can then be turned off, and scripts/fetch_traces_m3.sh <results folder> fetches
-# and checks the output after that end. Without DETACH, if the PC goes offline after the
-# flashing, the experiment and its recording go on too, until the same planned end.
-# With AUTO=1 the PC is not needed when the experiment starts, whenever the scheduler
-# starts it: the firmware files and the link list are copied to the frontend (checked),
-# the experiment is submitted with scripts/iotlab_traces_script.sh as its Run Script,
-# which records the serial output and does step 4 by itself at the start, and the script
-# ends at once, printing the planned start and end.
-# With KINDS=1 (kinds test, after step T4; with AUTO=1, not with ELF): firmware/link_traces
-# built with KINDS=1, three kinds of probes at R4's power instead of the three powers (see
-# its main.c); the script config says KINDS=1, so that scripts/fetch_traces_m3.sh names the
-# kinds and runs scripts/kinds_check.py.
-# Output: results/<date>_traces_m3<SUFFIX>.
-# usage: [DISTS="2 8 14 20"] [GW=0 NS=4 DMIN=3 DMAX=8 SEP=10] [SAME_Z=0] [LINKS=<file>]
-#        [ELF=<folder>] [RUN_S=1200] [DETACH=0] [AUTO=0] [KINDS=0] [PERIOD_MS=100]
-#        [SURVEY_S=180] [EXCLUDE="301"] [SUFFIX=_pilot] scripts/run_traces_m3.sh
+
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 LINKS=${LINKS:-}

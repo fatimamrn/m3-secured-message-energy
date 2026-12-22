@@ -7,9 +7,9 @@
 #  2. the experiment, with the consumption profile and scripts/iotlab_serial_script.sh as
 #     its Run Script; it is stopped once every node has printed STOP DONE;
 #  3. the power traces and the serial output fetched, then scripts/stop_power.py.
-# Output: results/<date>_stop_m3.
-# usage: NODES="113 153 222 304 333" [WARMUP_S=300 IDLE_S=30 STOP_S=60 RUNS=3]
-#        scripts/run_stop_m3.sh
+
+
+
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 NODES=${NODES:?give NODES, such as "113 153 222 304 333"}

@@ -1,21 +1,4 @@
 """Energy and delay of one wake-up from STOP mode, from firmware/wake_bench.
-
-Each run of the firmware has three STOP parts, each between two idle parts: plain STOP,
-STOP woken HZ_A times a second, STOP woken HZ_B times a second. The STOP parts are found in
-the power trace as in scripts/stop_power.py (below half-way between idle and STOP, longer
-than half a part) and taken three by three in that order. With the same 5 % trim, the
-energy of one wake-up is the extra power of a woken part over the plain STOP part of the
-same run, divided by the real rate: the alarms fall on a grid of whole RTT ticks
-(16384 per second), so the rate is 16384 / (16384 // hz). Over the nodes (one mean per
-node): mean, standard deviation and 95 % interval with Student's t. The serial lines give
-the delay from the alarm to the CPU being back at 72 MHz.
-
-The comparison with plain STOP proved fragile: on some nodes the plain STOP
-level moves by up to 0.25 mW for seconds at a time, while woken parts stay steady. The
-slope between the two woken parts, (P_b - P_a) / (f_b - f_a), does not use the plain STOP
-part and is printed too; scripts/wake_fit.py fits all the rates of several runs.
-
-usage: python scripts/wake_power.py <results/..._wake_m3> [--trim 0.05]
 """
 import argparse
 import re
@@ -29,12 +12,9 @@ from energy_oml import read_oml  # noqa: E402
 from stop_power import interval, runs_of, trimmed_mean  # noqa: E402
 
 TICKS = 16384                   # RTT ticks per second on the M3 (RTT_FREQUENCY)
-
-
 def real_rate(hz):
     """Rate of the alarms, which fall on whole RTT ticks."""
     return TICKS / (TICKS // hz)
-
 
 def read_run(out, trim=0.05):
     """Settings of a wake_bench run and, per node, the mean power (W) of its STOP parts:
@@ -102,7 +82,6 @@ def main():
         m_, sd, hw = interval([v[i] for v in per_node.values()])
         print(f"  {name:20s} {m_:8.3f} {unit}  SD {sd:6.3f}  +/- {hw:6.3f}")
     print(f"  largest delay seen: {max(v[4] for v in per_node.values()):.3f} ms")
-
 
 if __name__ == "__main__":
     main()

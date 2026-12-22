@@ -4,13 +4,10 @@
 APPLICATION = campaign_crypto
 BOARD ?= iotlab-m3
 RIOTBASE ?= $(HOME)/tools/RIOT
-
-# seconds of the warm-up, of each idle part and of each loop (config/default.yaml,
-# messages.energy, set from the energy pilot)
+ 
 WARMUP_S ?= 300
 IDLE_S ?= 30
 LOOP_S ?= 120
-# name of this build in the output lines
 BENCH_BUILD ?= dev
 DOCKER_ENV_VARS += WARMUP_S IDLE_S LOOP_S BENCH_BUILD
 CFLAGS += -DCB_WARMUP_S=$(WARMUP_S) -DCB_IDLE_S=$(IDLE_S) -DCB_LOOP_S=$(LOOP_S)

@@ -7,6 +7,8 @@
 # placement 0, to check that this run gives the reference cycles again.
 # Output: results/<date>_bench_aes_cm3_m3.
 # usage: scripts/run_bench_aes_cm3_m3.sh
+
+
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 OUT=$PWD/results/$(date +%F)_bench_aes_cm3_m3
 AES="crypto_aes_precalculated crypto_aes_unroll"

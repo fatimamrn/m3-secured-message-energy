@@ -9,6 +9,8 @@
 # the nodes of a site, or large experiments, which go to nights and weekends).
 # Output: results/<date>_campaign_radio_m3_round<i> and <date>_campaign_radio_m3_all.
 # usage: [TARGET=20] [PAIRS=4] [MAX_ROUNDS=8] scripts/run_campaign_radio_rounds.sh
+
+
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 TARGET=${TARGET:-20}
 PAIRS=${PAIRS:-4}

@@ -1,25 +1,5 @@
-#!/usr/bin/env bash
-# Energy campaign, part A (the message campaign): one round of
-# PAIRS sensor-gateway pairs of free Grenoble M3 nodes, 0.5 to 2 m apart inside a pair,
-# 5 m at least between pairs, each pair on its own quiet channel:
-#  1. pairs chosen from the alive nodes and their positions (IoT-LAB API);
-#  2. channel survey: a short experiment where the control nodes of all these nodes
-#     measure the RSSI of the 16 channels (profile loaded from config/iotlab/
-#     rssi_survey.json, nothing saved on the account); scripts/channel_survey.py keeps the
-#     quietest channels, at least 2 apart;
-#  3. firmware/campaign_radio built for each pair's channel, sensor and gateway;
-#  4. the round: sensors with the consumption profile, gateways flashed first and waited
-#     for, then the sensors; serial ports recorded until every sensor is done;
-#  5. power traces, manifest, energy (scripts/energy_oml.py), checks and table
-#     (scripts/campaign_radio_check.py), and with PILOT=1 the pilot's spread and shorter
-#     loops for each configuration (scripts/energy_pilot.py).
-# Output: results/<date>_campaign_radio_m3<SUFFIX>.
-# Nodes listed in USED (one id per line, if the file exists) are not chosen again, and the
-# nodes of this round are added to it: each round of the campaign takes new nodes.
-# usage: [PAIRS=4] [PILOT=0] [RUNS=1] [WARMUP_S=300 IDLE_S=30 LOOP_S=120] [SURVEY_S=180]
-#        [SUFFIX=_round1] [USED=results/used_nodes.txt] scripts/run_campaign_radio_m3.sh
-# a failing step of a pipeline stops the round (channel_survey.py | tee hid a failure in
-# round 3 of the campaign)
+
+
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 USED=${USED:-/dev/null}

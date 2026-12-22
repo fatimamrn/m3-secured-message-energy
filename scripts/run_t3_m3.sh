@@ -1,34 +1,3 @@
-#!/usr/bin/env bash
-# Link test T3: the cost of a
-# message on links of every quality. Part A measured good links only (pairs about 1 m
-# apart); here the same firmware, firmware/campaign_radio built with T3=1 (P2 at the
-# three payload classes and the four radio settings, the real stack with the radio's ACKs
-# and retransmissions, loops measured even when the gateway does not answer), runs on
-# links found by T1, one gateway per sensor at a time (a sensor must have one gateway
-# answering its frames) and each sensor on its channel of T1. One round = one experiment:
-#  1. the pairs of PAIRS ("sensor:gateway" items), with their distance and channel from
-#     LINKS (pairs_channels.txt of T1); a pair whose node is Suspected, Absent or Dead is
-#     left out, a Busy node is kept (the experiment then waits for it, as when T2 still
-#     holds the nodes);
-#  2. firmware/campaign_radio built for each channel, sensor and gateway, with T3=1;
-#  3. the firmware files and the pair list copied to the frontend (checked), and the
-#     experiment submitted with the consumption profile on the sensors (as in part A) and
-#     scripts/iotlab_traces_script.sh as its Run Script (MODE=campaign): when IoT-LAB starts
-#     it, the script records the serial output, flashes the gateways then the sensors, and
-#     stops the experiment once every sensor has printed its done line. The PC may be off.
-#  4. the frontend clock against the PC's (clock.txt, as in part A); after the end,
-#     scripts/fetch_traces_m3.sh measures it again, fetches the outputs and runs the
-#     analysis (manifest, energy, scripts/t3_check.py).
-# The length of the experiment is that of part A: warm-up in whole loops, the idle parts,
-# 12 x RUNS loops, plus 2 minutes, and 15 minutes of margin for the setup.
-# Output: results/<date>_<KIND>_m3<SUFFIX>.
-# Also used for the zoom on one packet in the article: the same loops, short,
-# on good links, with KIND=packet and PROFILE=profile_packet, a consumption profile at
-# IoT-LAB's fastest sampling: period 332 us, average 1, a point every 0.664 ms instead of
-# 66 ms (the API refuses less than 664 us for period x average x 2).
-# usage: PAIRS="271:283 129:152 164:141 33:39" [RUNS=2] [WARMUP_S=300 IDLE_S=30 LOOP_S=120]
-#        LINKS=results/<date>_traces_m3_t1/pairs_channels.txt [SUFFIX=_round1]
-#        [PROFILE=profile_consumption] [KIND=t3] scripts/run_t3_m3.sh
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 PAIRS=${PAIRS:?give PAIRS, such as "271:283 129:152 164:141 33:39"}

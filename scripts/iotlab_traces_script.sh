@@ -1,23 +1,7 @@
 #!/bin/bash
 # Run by IoT-LAB on its SSH frontend for the length of a traces experiment (Run Script
-# feature, https://iot-lab.github.io/docs/tools/run-script/), so that the experiment sets
-# itself up when the scheduler starts it, with no PC needed at that time (link test
-# T2). As in scripts/iotlab_serial_script.sh, the serial output of all the nodes goes
-# into ~/.iot-lab/<experiment id>/serial_output. Meanwhile, in the background, the steps
-# of scripts/run_traces_m3.sh: the gateways flashed, a wait until they are ready, then the
-# sensors flashed, and a check a minute later. The firmware files and the link list come
-# from the folder that scripts/run_traces_m3.sh (AUTO=1) copied to the frontend, named in
-# the script config (TRACES_DIR, from the home directory): elf/ and pairs_channels.txt
-# (sensor gateway metres target channel). Each step is written to
-# ~/.iot-lab/<experiment id>/run_script.log (stderr), the answers of the flashing to
-# TRACES_DIR.
-# MODE in the script config says which firmware runs (plain words, as the config may be
-# read by a shell): traces (the default, firmware/link_traces, step T2), or campaign
-# (firmware/campaign_radio, step T3 of scripts/run_t3_m3.sh), whose sensors end with a
-# done line: once every sensor flashed has printed it, the experiment is stopped, so that
-# its nodes are given back at once.
-# Attached at submit: iotlab-experiment submit ... --site-association
-#     grenoble,script=<this file>,scriptconfig=<file holding TRACES_DIR=... and MODE=...>
+# feature, https://iot-lab.github.io/docs/tools/run-script/) 
+
 readonly OUTFILE="${HOME}/.iot-lab/${EXP_ID}/serial_output"
 readonly DIR="${HOME}/${TRACES_DIR}"
 # lines that show a gateway ready, a sensor started, a gateway hearing, a sensor done

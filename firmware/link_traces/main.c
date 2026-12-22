@@ -19,13 +19,6 @@
  * counting bytes), 1 the same with random bytes, as a sealed message carries, 2 random
  * bytes with the radio woken once for a burst of LT_BURST probes sent back to back, as R4
  * sends its batch of 8 messages. Without KINDS=1 nothing changes.
- *
- * Output lines:
- *   sensor  "ts;<build>;start;<period ms>"
- *           "ts;<build>;sum;<seconds>;<sent p0l0>,<busy p0l0>;...;<sent p2l1>,<busy p2l1>"
- *   gateway "tg;ready;<channel>"
- *           "tg;<power>;<length>;<seq>;<rssi dBm>;<lqi>"
- *           "tg;dropped;<count>"  (frames lost in the ring, never expected)
  */
 #include <inttypes.h>
 #include <stdio.h>

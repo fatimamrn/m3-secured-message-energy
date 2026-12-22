@@ -1,19 +1,4 @@
-#!/usr/bin/env bash
-# Link tests T1 to T3: fetches the serial output of a traces
-# experiment from the IoT-LAB frontend once the experiment has ended, checks that the copy
-# is whole (same SHA-256 as the file on the frontend), and runs the analysis:
-# - steps T1 and T2 (scripts/run_traces_m3.sh): traces.log, then scripts/traces_check.py;
-#   for the kinds test (KINDS=1 in its scriptconfig), with the names of the three kinds,
-#   then scripts/kinds_check.py;
-# - step T3 (scripts/run_t3_m3.sh, MODE=campaign in its scriptconfig): campaign_radio.log
-#   and the power traces of the sensors (consumption/), the frontend clock measured again
-#   against the PC's (clock.txt), then as in part A the manifest
-#   (scripts/campaign_manifest.py) and the energy of each loop (scripts/energy_oml.py), and
-#   scripts/t3_check.py.
-# Called at the end of scripts/run_traces_m3.sh, or by hand for an experiment left to run
-# on its own (DETACH=1, AUTO=1, step T3), whose number is in the experiment_id file of its
-# results folder.
-# usage: scripts/fetch_traces_m3.sh <results folder>
+
 set -o pipefail
 [ -n "$1" ] || { echo "usage: scripts/fetch_traces_m3.sh <results folder>"; exit 1; }
 OUT=$(realpath "$1") || exit 1

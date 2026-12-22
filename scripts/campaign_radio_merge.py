@@ -1,13 +1,9 @@
 """Puts the rounds of the energy campaign's part A together for one analysis.
-
-Each round (scripts/run_campaign_radio_m3.sh) has its own folder with manifest.csv,
-campaign_radio.log, pairs.txt and consumption/. This writes, in a new folder: a manifest
+Each round (scripts/run_campaign_radio_m3.sh) has its own folder with manifest.csv,campaign_radio.log, pairs.txt and consumption/. This writes, in a new folder: a manifest
 whose trace paths point into the round folders, the serial logs and the pair lists one
 after the other (each round used new nodes, so node names do not repeat). Then
 scripts/energy_oml.py and scripts/campaign_radio_check.py run on that folder as on one
 round. A round without any run (its survey failed, as round 3 did) is left out.
-
-usage: python scripts/campaign_radio_merge.py <output folder> <round folder>...
 """
 import csv
 import sys

@@ -2,7 +2,7 @@
 # the firmware (scripts/msg_params_header.py writes firmware/common/msg_params/msg_params.h).
 messages:
   # message and associated data in bytes (FELICS-AEAD scenarios 0, 1c and 2c); medium is
-  # 80, not 86 as in FELICS-AEAD, so that nonce + message + tag (8 + 80 + 16) fill one
+  # 80, so that nonce + message + tag (8 + 80 + 16) fill one
   # frame with 8-byte addresses
   payload:
     small: {message: 16, ad: 25}
@@ -25,7 +25,7 @@ messages:
   # nonce counter: saved in flash before use (RFC 8613 appendix B.1.1)
   nonce:
     save_every: 1000               # one save per key: a key is used for at most 1000 messages
-    sender_id: {sensor: 1, gateway: 2}   # Fixed field, distinct per device sharing a key (RFC 5116 section 3.2)
-  # anti-replay on reception: sliding window of RFC 4303 section 3.4.3
+    sender_id: {sensor: 1, gateway: 2}   # Fixed field, distinct per device sharing a key
+  # anti-replay on reception: sliding window of RFC 4303
   replay:
-    window: 32                     # OSCORE default (RFC 8613 section 3.2.2), the minimum of RFC 4303 and RFC 6347
+    window: 32                     # OSCORE default (RFC 8613), the minimum of RFC 4303 and RFC 6347

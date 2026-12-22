@@ -1,32 +1,7 @@
 """Checks and tables of link test T3: the cost of a message of
 P2 on links of every quality.
 
-From a results folder of scripts/run_t3_m3.sh, after scripts/fetch_traces_m3.sh:
-pairs_channels.txt (sensor gateway metres metres channel), campaign_radio.log (serial
-lines of the sensors and gateways, firmware/campaign_radio built with T3=1),
-energy_runs.csv (scripts/energy_oml.py --runs-csv: energy of each loop) and links_t1.csv
-(delivery of each link measured by T1, per TX power and frame length):
-- for each loop (link, configuration, run): messages, time and energy of one message,
-  frames per message, frames still without ACK after the radio's retries, frames that
-  CSMA-CA did not send, messages lost, what the gateway opened and saw again (its ACK was
-  lost, the sensor's radio sent the frame again), and whether the begin and end of the
-  loop were acknowledged (if not, the gateway's counts of that loop are left out);
-- the delivery of the link in T1 at the same TX power (R1 +3 dBm, R2 and R3 0 dBm, R4
-  -7 dBm, read from firmware/common/msg_params/msg_params.h) and frame length (a small
-  message is a 40-byte frame; medium and large ones fill 104-byte frames);
-- the mean number of transmissions of a frame. The radio sends a frame at most 5 times
-  (RIOT's CONFIG_IEEE802154_DEFAULT_MAX_FRAME_RETRANS = 4 retries, done by the
-  AT86RF231, which does not report them). If one try succeeds (frame received and its ACK
-  back) with probability p, the share of frames still without ACK is q = (1 - p)^5, so
-  p = 1 - q^(1/5) and the mean number of tries is (1 - q) / p: the expected transmission
-  count of De Couto et al. (2005), cut at 5 tries. Frames refused by CSMA-CA are not sent
-  and not counted. With no frame lost, q < 3 / frames (rule of three, 95 %) only bounds p;
-- the cost against the best link of the round: energy and time of one message divided by
-  those of the same configuration on the link with the best T1 delivery for it.
-Written to t3_loops.csv (one line per loop) and t3_table.csv (the runs of a link and
-configuration averaged).
 
-usage: python scripts/t3_check.py <results folder>
 """
 import csv
 import re

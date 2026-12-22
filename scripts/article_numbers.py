@@ -1,28 +1,5 @@
 """Numbers of the article computed from the tables in data/ (no power trace needed).
 
-  dominance  which actions another action dominates, in two cases for the key length:
-             256-bit keys count as stronger, or every key counts as 128-bit, since the
-             session keys come from X25519 ("a little under 128 bits", RFC 7748 section
-             7) and from RIOT's Fortuna, which uses AES-128 (FORTUNA_AES_KEY_SIZE 16). The
-             rules are those of scripts/catalog.py, run unchanged: property by property,
-             so they hold whatever positive weight each property is given.
-  power      on the 24-hour link traces (T2), the radio setting that costs the least per
-             delivered message, by link quality: the model of scripts/link_cost.py for
-             every minute of every link, energy of one message divided by its delivery.
-  events     the long events (counter save on a new flash sector, full rotation) next to
-             the time of a short message and to the latency bounds of IEEE 802.15 TG6,
-             and how often they come.
-  shares     the parts of a message's energy (computation, light rotation, radio) above
-             RIOT's idle, as measured, and above STOP mode, where the CPU being awake for
-             the whole message adds the gap measured by scripts/stop_power.py, and each
-             wake-up from STOP the energy measured by scripts/wake_fit.py (one wake-up per
-             batch: per message at R1 and R2, per 4 at R3, per 8 at R4).
-  aes        AES under CCM with the Cortex-M3 assembly in place of RIOT's AES.
-
-The energy and time of each part A configuration on each sensor node come from
-data/part_a_runs.csv, the values scripts/campaign_sum_check.py computes from the power
-traces. Tables in out/<name>.csv; the printed report goes to stdout.
-usage: python scripts/article_numbers.py {dominance,power,events,shares,aes,all}
 """
 import argparse
 import csv

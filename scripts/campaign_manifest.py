@@ -1,20 +1,4 @@
 """Manifest for scripts/energy_oml.py from the serial log of an energy campaign firmware.
-
-Part B (firmware/campaign_crypto, lines "cb;...", end "CRYPTO DONE") and part A
-(firmware/campaign_radio, sensor lines "cr;...", end "RADIO CAMPAIGN DONE"). Each measured
-node prints, when each part starts: "idle;0", then for each loop k
-"load;k;<action>;<message bytes>[;<run>]" and "idle;k;<action>;<calls>;<loop ms>[;...]",
-then "end", and the done line. The idle part before loop k ends where its loop starts,
-and the idle part after it ends where the next loop starts (or at "end"): each idle part
-serves the two loops around it. Times: serial lines (frontend clock) minus the
-frontend-minus-PC offset of clock.txt; scripts/energy_oml.py then puts each trace on its
-own power steps. A node is kept only if it printed the done line, no error line, and
-every loop of its order once (each node draws its own order). One manifest line per kept
-node and loop; with several runs of an action on a node (radio pilot), the run column is
-<node>/<run>. The power trace of node m3-12 is consumption/m3_12.oml.
-
-usage: python scripts/campaign_manifest.py <serial log> <clock.txt> <number of loops> [cb|cr]
-  writes the manifest on stdout and one line per node on stderr
 """
 import re
 import sys

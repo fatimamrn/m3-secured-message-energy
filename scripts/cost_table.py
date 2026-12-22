@@ -1,32 +1,10 @@
-"""Cost table: the measured cost of each action on the M3.
-
-Two tables, written to an output folder and copied into an archive folder if asked:
-- costs.csv, one line per configuration (7 profiles x 3 payload classes x 4 radio
-  settings): the energy of one message as part A measured it on the running sensor
-  (radio, crypto, light rotations and counter saves included), with its 95 % interval
-  over the sensor nodes, the energy per message byte, the time of one message, and the
-  idle and load powers. It is split into three parts: crypto = the encryption measured
-  alone (part B); rotation = (light rotation of part B + one save of the nonce counter)
-  / N; radio = the rest, which also holds the about 4 % more that AES
-  and masked Ascon take inside the running firmware (sum check). The crypto comes with
-  its placement range: the times seen at the four placements of the cycle bench (-O3) and
-  in part B, at part B's power; another firmware places the code elsewhere.
-- costs_parts.csv, the costs that are not per message: each crypto action alone (part
-  B), the full rotation exchange of the sensor with its radio (part A, at R2's power), the
-  save of the nonce counter at each new key (sum check), the idle power of the board.
-Full rotations come on a clock, as a period per profile (P7 every 5 minutes, the others
-every 24 hours): each adds one full rotation exchange and one counter save (its new key).
-
-usage: python scripts/cost_table.py <part A merged folder> <part B folder>
-           <cycle bench folder> <out folder> [--archive <folder>]
-"""
+"""Cost table: the measured cost of each action on the M3."""
 import argparse
 import csv
 import re
 import shutil
 import sys
 from pathlib import Path
-
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -80,7 +58,6 @@ def main():
     nonce = explicit_nonce_bytes()
     save = [float(save_row[k]) for k in ("counter_save_uj", "counter_save_ci95_low_uj",
                                          "counter_save_ci95_high_uj")]
-
     rows = []
     for p, (alg, every) in PROFILES.items():
         for cls, sizes in CLASSES.items():
@@ -178,7 +155,6 @@ def main():
     gap = max(abs(r["e_crypto_uj"] + r["e_rotation_uj"] + r["e_radio_uj"] - r["e_message_uj"])
               for r in rows)
     print(f"crypto + rotation + radio against the measured message: {gap:.2e} uJ at most")
-
 
 if __name__ == "__main__":
     main()

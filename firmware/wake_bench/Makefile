@@ -3,6 +3,9 @@
 # HZ_A or HZ_B times a second, then goes straight back to STOP; next to plain STOP parts,
 # the extra power over the rate gives the energy of one wake-up
 # (scripts/wake_power.py). The radio is in SLEEP all along.
+
+
+
 APPLICATION = wake_bench
 BOARD ?= iotlab-m3
 RIOTBASE ?= $(HOME)/tools/RIOT
@@ -24,6 +27,7 @@ CFLAGS += -DWB_HZ_A=$(HZ_A) -DWB_HZ_B=$(HZ_B) -DWB_RUNS=$(RUNS) -DBENCH_BUILD='"
 EXTERNAL_MODULE_DIRS += $(CURDIR)/../common
 # the radio goes to SLEEP, as in the idle parts of the energy firmwares
 USEMODULE += radio_link
+
 USEMODULE += ztimer_msec
 # the RTT (the RTC counter at 16384 Hz) sets alarms finer than a second; its alarm also
 # reaches EXTI line 17, which main.c turns on so that it can end STOP mode

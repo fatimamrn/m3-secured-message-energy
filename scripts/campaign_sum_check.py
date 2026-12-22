@@ -1,26 +1,9 @@
 """Sum check of the energy campaign: part A minus part B.
 
-Part A measures each configuration as it runs on the sensor (nonce, seal, queue, send;
-light rotation every N messages); part B measures the crypto actions alone, the radio
-asleep. For one payload class and one radio setting the
-radio does the same work whatever the profile: same bytes on the air, same batch. So
-    share = E_A(profile) - E_B(encryption with its AEAD) - E_B(light rotation of its AEAD) / N
-should be the same for every profile. One cost is in A but in neither B nor the radio: at
-each new key the nonce counter is saved to the external flash before its first use
-(firmware/common/nonce), once every 100 messages for P3 to P6 and once every 1000 for
-P1, P2 and P7 (firmware/campaign_radio/main.c). Checks:
-1. profiles with the same N give the same share (gap in uJ and in % of the message);
-2. the energy of one counter save, from the two pairs of profiles that differ only by N
-   (P3 against P2, both Ascon; P4 against P7, both ChaCha20-Poly1305), which use part B
-   only for the light rotation: (A gap - B gap) / (1/100 - 1/1000);
-3. the power of the crypto part of a message in A against B, on the nodes measured in
-   both parts: energy gap over time gap between two profiles with the same N (AES-128
-   against Ascon, AES-256 against Ascon, masked against plain Ascon).
-Each difference is paired on the nodes of its part (every node ran every action of its
-part), part A minus part B; 95 % interval with Student's t, degrees of freedom from
-Welch-Satterthwaite.
+Part A measures each configuration as it runs on the sensor (nonce, seal, queue, send; light rotation every N messages) 
+part B measures the crypto actions alone, the radio asleep. 
 
-usage: python scripts/campaign_sum_check.py <part A merged folder> <part B folder> [--csv out.csv]
+
 """
 import argparse
 import csv
@@ -28,7 +11,6 @@ import sys
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
-
 import numpy as np
 from scipy import stats
 
@@ -46,7 +28,6 @@ SAVES = 1 / 100 - 1 / 1000      # counter saves per message, N = 100 minus N = 1
 SAME_AEAD = (("P3", "P2"), ("P4", "P7"))
 HEAVY = (("P1", "P2"), ("P5", "P3"), ("P6", "P3"))      # for check 3
 
-
 def per_node(folder):
     """Energy (uJ) and time of one action (us) of every run, by configuration and node."""
     rows, traces, notes = aligned_rows(Path(folder) / "manifest.csv", True, TRIM)
@@ -60,7 +41,6 @@ def per_node(folder):
         t[row["config"]][row["node"]] = float(row["t_op_s"]) * 1e6
     return e, t
 
-
 def paired(a_nodes, b_nodes):
     """Mean of a part A difference minus a part B difference (each an array over the
     nodes of its part), with its standard error and degrees of freedom."""
@@ -69,11 +49,9 @@ def paired(a_nodes, b_nodes):
     df = se2 ** 2 / (se_a2 ** 2 / (len(a_nodes) - 1) + se_b2 ** 2 / (len(b_nodes) - 1))
     return a_nodes.mean() - b_nodes.mean(), np.sqrt(se2), df
 
-
 def interval(mean, se, df, scale=1.0):
     h = stats.t.ppf(0.975, df) * se
     return mean * scale, (mean - h) * scale, (mean + h) * scale
-
 
 def main():
     parser = argparse.ArgumentParser()
@@ -177,7 +155,6 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
-
 
 if __name__ == "__main__":
     main()

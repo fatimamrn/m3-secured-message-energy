@@ -7,6 +7,8 @@
 # Output: results/<date>_bench_m3/cycles, the cycle bench folder read by
 # scripts/run_campaign_crypto_m3.sh, scripts/cost_table.py and scripts/aes_cm3_cycles.py.
 # usage: scripts/run_bench_m3.sh
+
+
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 OUT=$PWD/results/$(date +%F)_bench_m3
 LEVELS=(-Os -O2 -O3)

@@ -1,13 +1,9 @@
 """Cycles of AES-CCM with the Cortex-M3 assembly AES next to RIOT's AES, from the logs of
 scripts/run_bench_aes_cm3_m3.sh.
-
 Each log line "cyc;<build>;<operation>;<algorithm>;<sizes>;<cycles of each run>" gives
 the median of its runs. As in the reference bench (scripts/compiler_check.py), a result
-is the median over the four placements. RIOT's AES comes from the reference -O3 bench
-(the cycles folder of scripts/run_bench_m3.sh, REFERENCE below); the build of this run
+is the median over the four placements. RIOT's AES comes from the reference -O3 bench  the build of this run
 with RIOT's AES at placement 0 must give the same cycles, which checks the node and the run.
-
-usage: python scripts/aes_cm3_cycles.py <results folder of scripts/run_bench_aes_cm3_m3.sh>
 """
 import re
 import statistics
@@ -35,7 +31,6 @@ def read(paths):
 
 
 def over_pads(cycles, prefix):
-    """{(operation, algorithm, sizes): median over the placements of builds `prefix`*}"""
     groups = defaultdict(list)
     for (build, op, alg, sizes), c in cycles.items():
         if build.startswith(prefix):

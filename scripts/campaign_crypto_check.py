@@ -1,36 +1,24 @@
 """Checks of the energy campaign's part B (firmware/campaign_crypto), and its table.
 
-From the manifest (one line per node and action) and energy.csv (scripts/energy_oml.py):
+From the manifestand energy.csv (scripts/energy_oml.py):
 - nodes kept, and every node ran every action once;
-- the time of one action on every node: the same binary runs everywhere, so the times
-  must agree (the full rotation steps vary a little: interrupts during long calls);
+- the time of one action on every node: the same binary runs everywhere, so the times must agree 
 - that time in cycles at 72 MHz against the cycle bench at -O3 (median over its four
-  placements, and the range of the four, from scripts/run_bench_m3.sh): the
-  code sits elsewhere in this firmware, so the time may fall anywhere in about that range,
-  or a little outside it (four placements do not show every placement); a light rotation
-  is compared with the bench's HKDF plus the AEAD's key setup, and the full rotation
-  start also draws its 32 random bytes here;
-- for each action: energy with its 95 % interval (half-width against the +-2 % target),
-  power added by the action, time of one action. Written to partB_table.csv.
-
-usage: python scripts/campaign_crypto_check.py <results folder> <cycle bench folder>
+  placements and the range of the four, from scripts/run_bench_m3.sh)
 """
 import csv
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-
 import numpy as np
 
 CPU_HZ = 72e6
 STAMP = re.compile(r"^\d+\.\d+;[^;]*;")
 KEY16 = ("AES-128-CCM", "Ascon-AEAD128", "Ascon-AEAD128 masked")
 
-
 def bench_usual(folder):
-    """(operation, algorithm, size) -> (median, lowest, highest) over the four placements of
-    the run medians, at -O3."""
+    """(operation, algorithm, size) -> (median, lowest, highest) over the four placements of the run medians, at -O3."""
     med = defaultdict(list)
     for path in sorted(Path(folder).glob("bench_O3_pad*.log")):
         for line in path.read_text(errors="replace").splitlines():
@@ -57,8 +45,6 @@ def bench_cycles(action, bench):
     if action == "full rotation sensor finish":
         return bench.get(("full rotation, sensor finish", "X25519+Ed25519+HKDF", "0+0"))
     return None
-
-
 def main():
     folder, bench_folder = Path(sys.argv[1]), sys.argv[2]
     t_op = defaultdict(dict)                 # action -> node -> s

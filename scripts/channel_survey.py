@@ -2,32 +2,22 @@
 
 The control node of each M3 measures, without sending, the power its antenna receives on
 each channel (IoT-LAB radio monitoring, RSSI mode: an empty channel reads about -91 dBm,
-https://iot-lab.github.io/docs/tools/radio-monitoring). A sample counts as busy when it
-reaches -70 dBm, the CCA threshold the radio uses (RIOT's default, read back from the
-AT86RF231): at that level the radio's CSMA-CA would find the channel
-busy and wait, which would change the energy of sending. Channels are ranked by their
+https://iot-lab.github.io/docs/tools/radio-monitoring).
+
+ A sample counts as busy when itreaches -70 dBm, the CCA threshold the radio uses (RIOT's default, read back from the
+AT86RF231): at that level the radio's CSMA-CA would find the channel busy and wait, which would change the energy of sending. Channels are ranked by their
 share of busy samples over all surveyed nodes, then by mean RSSI; the quietest are kept,
 at least 2 apart (10 MHz), so that the pairs of a round do not hear each other.
-
-usage: python scripts/channel_survey.py <folder with radio/*.oml> <number of channels>
-  prints one line per channel and, last, the kept channels
 """
 import sys
 from collections import defaultdict
 from pathlib import Path
-
 import numpy as np
 
 BUSY_DBM = -70
 MIN_GAP = 2
-
-
 def read_radio(path):
-    """(channel, rssi) samples of an IoT-LAB radio .oml file, fields from its schema line,
-    and the number of broken lines left out. Some files stored by IoT-LAB
-    hold a NUL byte in place of one character (two files per survey, same instant in both);
-    a line whose channel or rssi does not read as a number, or whose number of fields is
-    wrong, is left out and counted."""
+  
     fields, data, out, broken = None, False, [], 0
     for line in Path(path).read_text(errors="replace").splitlines():
         if line.startswith("schema:") and "radio" in line:
@@ -78,7 +68,6 @@ def main():
         print(f"only {len(kept)} channels at least {MIN_GAP} apart", file=sys.stderr)
         sys.exit(1)
     print("kept: " + " ".join(str(c) for c in kept))
-
 
 if __name__ == "__main__":
     main()

@@ -2,15 +2,8 @@
 # Energy campaign, part B (the crypto campaign): firmware/campaign_crypto on NODES free
 # Grenoble M3 nodes at once (22 by default: at least 20 valid runs per action, the
 # minimum set beforehand, and two spare), the radio asleep, so the
-# nodes do not disturb each other; each node runs the 22 crypto actions in its own random
-# order. Records the serial ports, fetches the power traces, then makes the manifest, the
-# energy of each action (scripts/energy_oml.py) and the checks and table
-# (scripts/campaign_crypto_check.py). Output: results/<date>_campaign_crypto_m3<SUFFIX>.
-# AES_IMPL picks the AES under CCM: riot (the default) or cm3, the Cortex-M3 assembly of
-# firmware/common/aes_cm3; BENCH is the cycle bench the check compares with (the cycles
-# folder of scripts/run_bench_m3.sh, with its bench_O3_pad*.log files).
-# usage: [NODES=22] [WARMUP_S=300 IDLE_S=30 LOOP_S=120] [SUFFIX=_try] [AES_IMPL=riot]
-#        BENCH=results/<date>_bench_m3/cycles scripts/run_campaign_crypto_m3.sh
+# nodes do not disturb each other; each node runs the 22 crypto actions in its own random order. 
+
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 NODES=${NODES:-22}
 WARMUP_S=${WARMUP_S:-300}

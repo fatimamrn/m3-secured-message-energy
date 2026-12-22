@@ -2,39 +2,28 @@
 
 The interval of each configuration (scripts/energy_oml.py) treats the sensor nodes as
 independent, one run per node. The nodes were measured in rounds of 3 or 4 pairs, which
-share the time of day, the channels and the clock offset of their round. This script
-shows whether that matters, and whether the trim does:
-- trim: mean energy of each configuration with half and twice the trim, the steps being
-  found once with the trim used, as energy_oml.py does for each run;
+share the time of day, the channels and the clock offset of their round. This script shows whether that matters, and whether the trim does:
+- trim: mean energy of each configuration with half and twice the trim, the steps being found once with the trim used, as energy_oml.py does for each run;
 - rounds: one-way analysis of variance of the node energies by round, for each
-  configuration (NIST/SEMATECH e-Handbook, section 7.4.3); the intraclass correlation of
-  the one-way model (n0, the mean round size for unequal rounds), the design effect
-  1 + (n0 - 1) x ICC (Kish 1965) and the half-width it would give; and the interval from
-  the round means alone (rounds as the unit, Student's t), the most cautious view.
-
-usage: python scripts/campaign_radio_stats.py <merged folder> [--trim 0.05]
+  configuration; the intraclass correlation ofthe one-way model, the design effect
+and the half-width it would give; and the interval from
+  the round means alone, the most cautious view.
 """
 import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
-
 import numpy as np
 from scipy import stats
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from energy_oml import TRIM, aligned_rows, run_energy  # noqa: E402
-
 
 def half_width(values):
     """Half-width of the 95 % interval of the mean, in % of the mean."""
     v = np.asarray(values)
     return 100 * stats.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / np.sqrt(len(v)) / v.mean()
 
-
 def round_effect(groups):
-    """p of the one-way analysis of variance, intraclass correlation (0 when negative),
-    design effect, for a list of arrays (one per round)."""
     n, k = sum(len(g) for g in groups), len(groups)
     p = stats.f_oneway(*groups).pvalue
     grand = np.concatenate(groups).mean()

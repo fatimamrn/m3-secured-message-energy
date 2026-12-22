@@ -1,7 +1,6 @@
 """Write firmware/common/msg_params/msg_params.h from the messages section of config/default.yaml,
 so the firmware uses the same message sizes as the analysis scripts.
 
-usage: python scripts/msg_params_header.py
 """
 from pathlib import Path
 

@@ -3,9 +3,6 @@
  * cycle counter (ARM's performance registers, as FELICS-AEAD does). Each
  * operation runs RUNS times and every count is printed; scripts/compiler_check.py
  * takes their median, as eBACS does.
- *
- * Output lines: "cyc;<build>;<operation>;<algorithm>;<message+ad bytes>;c1,c2,..."
- * The same key and nonce are used again on purpose: this firmware only measures time.
  */
 #include <inttypes.h>
 #include <stdio.h>

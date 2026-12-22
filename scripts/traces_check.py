@@ -1,37 +1,5 @@
 """Checks and traces of the link quality measurement (link tests T1 and T2).
 
-From traces.log (serial output of the nodes, as recorded on the IoT-LAB frontend by
-serial_aggregator: "time;node;text") and pairs_channels.txt (one link per line: sensor,
-gateway, metres, target, channel; a sensor may be heard by several gateways on its
-channel) of a results folder of scripts/run_traces_m3.sh:
-- for each link, TX power and frame length: probes handed to the radio by the sensor and
-  the ones CSMA-CA could not send (its summaries), probes received by the gateway,
-  delivery ratio = received / (sent - not sent), RSSI and LQI of the received probes;
-- the same in windows over time (traces.csv), each made of --summaries consecutive
-  summaries of the sensor (10 s each by default): a probe's sequence number counts the
-  probes sent before it, so the probes sent in a window are those whose number lies
-  between the totals of its first and last summaries, whenever they arrive;
-- the class of each link at 0 dBm on the whole run (links.csv): intermediate links deliver
-  between 10 and 90 % of their frames (Srinivasan et al. 2010, doi:10.1145/1689239.1689246),
-  good ones 90 % or more, poor ones 10 % or less; the worse of the two lengths counts;
-- restarts and kernel panics. A sensor that restarts counts and numbers its probes from
-  zero again, so each of its starts is counted on its own: a probe belongs to the last
-  start of its sensor up to 5 s after it (the lines of two nodes may come a few ms out of
-  order: in T1 a gateway's first probe came 2 ms before its sensor's start line; a new
-  start comes after the 20 s warm-up, so well after the last probe of the start before).
-  A gateway that restarts misses the probes sent meanwhile, which count as lost. Panics
-  are listed with their time from the first start of a sensor (in T1, three gateways
-  panicked at their first boot after flashing, then started again).
-The log is read line by line and the probes kept in compact arrays, so that a 24-hour run
-(about 15 million lines, T2) fits in memory; a last line without its end of line (the
-experiment ended while it was being written) is left out.
-Powers: 0 = R1 (+3 dBm), 1 = R2 and R3 (0 dBm), 2 = R4 (-7 dBm); lengths: 0 = 40 bytes
-(sealed small message), 1 = 104 bytes (whole frame: sealed medium message, or a fragment
-of a large one). In the kinds test (firmware/link_traces built with KINDS=1) the three
-powers are three kinds of probes at -7 dBm, named with --labels; the "class at 0 dBm" is
-then that of the second kind, and means nothing (scripts/kinds_check.py compares them).
-
-usage: python scripts/traces_check.py <results folder> [--summaries 6] [--labels a,b,c]
 """
 import argparse
 import csv

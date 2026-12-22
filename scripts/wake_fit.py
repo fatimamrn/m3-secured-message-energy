@@ -2,14 +2,6 @@
 a straight line through the power of the woken STOP parts against their
 rate, P = P0 + E f, fitted per node by least squares over every woken part of every run.
 
-The slope E is the energy of one wake-up. It does not depend on the plain STOP parts,
-whose level moves on some nodes (scripts/wake_power.py). The line's value at f = 0 (P0)
-is compared with the plain STOP parts: a gap there means that a STOP woken now and then
-costs more than its wake-ups alone. The largest distance of a woken part from the line
-shows whether the line holds over the rates. Over the nodes (one value per node): mean,
-standard deviation and 95 % interval with Student's t.
-
-usage: python scripts/wake_fit.py <results/..._wake_m3> <results/..._wake_m3_10_40hz> ...
 """
 import argparse
 import sys

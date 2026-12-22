@@ -32,21 +32,6 @@
  * answers the probes at boot, or does not acknowledge the begin or end of a loop, no
  * longer stops the run: a "control" line says so and the loop is measured anyway (on a
  * poor link that is what happens); the gateway's counts of that loop may then be missing.
- *
- * Sensor output lines (when each part starts):
- *   "cr;<build>;order;<position>;<configuration>"
- *   "cr;<build>;warmup"
- *   "cr;<build>;idle;0"
- *   "cr;<build>;load;<k>;<configuration>;<message bytes>;<run>"
- *   "cr;<build>;idle;<k>;<configuration>;<messages>;<loop ms>;<frames>;<no ack>;<busy>;
- *    <lost messages>;<R2 timeouts>;<key>"   (one line)
- *   "cr;<build>;end"
- * then "RADIO CAMPAIGN DONE", or "error;..." lines and "RADIO CAMPAIGN FAIL".
- * With T3=1 also "cr;<build>;control;<b|e>;<configuration number>;<run>;not acknowledged".
- * Gateway output lines:
- *   "gw;ready;<channel>"
- *   "gw;<run>;<configuration>;<opened>;<tag wrong>;<replay>;<other>;<frames>;<mean RSSI>;
- *    <lowest LQI>;<rotations>;<exchanges>;<key>"   (one line, at the end of each loop)
  */
 #include <inttypes.h>
 #include <stdio.h>

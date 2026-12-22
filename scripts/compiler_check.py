@@ -17,12 +17,6 @@ stricter test is printed too, as a check of how robust each gain is.
 Operations: encryption and decryption of the five AEADs at the three sizes, the light
 rotation and the three steps of the full rotation. Key setup is shown apart: it runs
 once per key, at rotations.
-
-Also printed: the change of each operation against -Os (usual costs), the placement
-spread of each level and the build sizes.
-
-usage: python scripts/compiler_check.py <results folder>
-  needs the serial logs bench_<level>_pad<n>.log, and sizes.txt
 """
 import re
 import sys
@@ -144,7 +138,6 @@ def main():
         for line in sizes.read_text().splitlines():
             if line.split()[0].endswith("_pad0"):
                 print(f"  {line}")
-
 
 if __name__ == "__main__":
     main()

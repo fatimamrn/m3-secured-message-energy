@@ -1,6 +1,5 @@
 /*
  * The cost of one wake-up from STOP mode.
- *
  * firmware/stop_bench measured the board in STOP mode next to RIOT's idle, but not what a
  * wake-up costs: after STOP the CPU runs on the 8 MHz HSI until pm_set() has started the
  * HSE oscillator and the PLL again (stmclk_init_sysclk). Here the node sleeps in STOP and
@@ -8,17 +7,9 @@
  * RTC counter, sets the next alarm on a fixed grid and goes back to STOP. Next to a plain
  * STOP part of the same run, the extra power divided by the rate is the energy of one
  * wake-up (scripts/wake_power.py).
- *
  * Each run: idle, plain STOP, idle, STOP woken HZ_A times a second, idle, STOP woken HZ_B
  * times a second. Every STOP part sits between two idle parts, so the power trace shows
  * where it starts and ends.
- *
- * Output lines, printed when each part starts or ends:
- *   "wb;<build>;idle;<k>"
- *   "wb;<build>;stop;<k>;<hz>"                  (hz = 0 for the plain STOP part)
- *   "wb;<build>;woke;<k>;<hz>;<wake-ups>;<mean delay, ticks x 100>;<largest delay, ticks>"
- * The delay is the time from the alarm to the CPU being back at 72 MHz with the RTC
- * registers read again, in RTT ticks of 1/16384 s (61 us). Then "WAKE DONE".
  */
 #include <stdbool.h>
 #include <stdint.h>

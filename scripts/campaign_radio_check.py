@@ -1,18 +1,5 @@
 """Checks of the energy campaign's part A (firmware/campaign_radio), and its table.
-
-From the serial log (sensors and gateways), pairs.txt (sensor, gateway, channel, distance)
-and energy.csv (scripts/energy_oml.py):
-- for every measured loop of every pair, what the sensor sent against what its gateway
-  opened: messages delivered (opened / sent), wrong tags (must be 0: the gateway follows
-  the keys), light rotations seen by the gateway against the ones expected from the
-  sensor's message count, and for the full rotation exchange, the exchanges on both sides
-  and the same new key (first 4 bytes, test keys);
-- link quality: mean RSSI and lowest LQI seen by the gateway, frames
-  without ACK and CSMA-CA failures seen by the sensor;
-- for each configuration: energy of one message (or one exchange) with its 95 %
-  interval, power added, time of one message, delivery. Written to partA_table.csv.
-
-usage: python scripts/campaign_radio_check.py <results folder>
+ 
 """
 import csv
 import re

@@ -1,32 +1,12 @@
 """Pilot of the energy campaign: checks the measuring chain and gives what
-sizes the campaign.
-
-Input: a manifest of the energy campaign (scripts/campaign_manifest.py: one action,
-several nodes, several runs on each node) and the power traces it names. Output:
-- the shift that puts each trace on its own power steps (as scripts/energy_oml.py);
-- per run: idle and load power, power added by the action, energy of one action (as
-  scripts/energy_oml.py), drift of the idle power (idle2 minus idle1) and of the load
-  power (last third minus first third), both as a share of the added power;
-- where each power trace steps up and down after that shift, minus the manifest times
-  (what is left of the clock error);
-- the spread of the energy within one node and between nodes, from the mean squares of
-  a one-way random effects model (nodes are a sample of all M3 nodes);
-- the energy with shorter loops and idle parts, cut out of the same runs;
-- the number of nodes that gives a 95 % confidence interval within 2 % and 5 % of the
-  mean, with 1, 2 or 3 runs on each node.
-A per-run table goes next to the manifest: pilot_runs.csv for manifest.csv, otherwise
-<manifest name>_runs.csv (one manifest per configuration in the radio pilot).
-
-usage: python scripts/energy_pilot.py <manifest.csv>
+sizes the campaign
 """
 import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
-
 import numpy as np
 from scipy import stats
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from energy_oml import MIN_SAMPLES, TRIM, aligned_rows, step  # noqa: E402
 
@@ -34,7 +14,6 @@ CPU_HZ = 72e6
 LOOPS_S = (30, 60, 120, 240)        # shorter loops, cut out of the runs
 IDLES_S = (15, 30)                  # shorter idle parts
 TARGETS = (0.02, 0.05)              # half-width of the 95 % interval, share of the mean
-
 
 def window(t, p, start, end):
     """Power samples between start and end, without TRIM x length at each end."""
@@ -44,11 +23,8 @@ def window(t, p, start, end):
         raise ValueError(f"only {len(sel)} samples between {start:.1f} and {end:.1f}")
     return sel
 
-
 def energy(t, p, r, loop_s=None, idle_s=None):
-    """Idle power, load power (W) and energy of one action (J) of one run. With loop_s or
-    idle_s, only the first loop_s seconds of the loop and the idle_s seconds of each idle
-    part next to the loop are used, as if the firmware had been built with these lengths."""
+    
     a0, a1, l0, l1, b0, b1 = (r[k] for k in ("idle1_start", "idle1_end", "load_start",
                                              "load_end", "idle2_start", "idle2_end"))
     if loop_s:
@@ -58,7 +34,6 @@ def energy(t, p, r, loop_s=None, idle_s=None):
     p_idle = np.concatenate([window(t, p, a0, a1), window(t, p, b0, b1)]).mean()
     p_load = window(t, p, l0, l1).mean()
     return p_idle, p_load, (p_load - p_idle) * r["t_op_s"]
-
 
 def components(groups):
     """Grand mean, within and between node standard deviations of a one-way random effects
@@ -73,10 +48,8 @@ def components(groups):
     s_between2 = max(0.0, (ms_between - ms_within) / n0)
     return grand, np.sqrt(ms_within), np.sqrt(s_between2)
 
-
 def nodes_needed(mean, s_within, s_between, runs, target):
-    """Fewest nodes for a 95 % interval of half-width target x mean, with runs runs on each
-    node (Student's t on the node means, nodes - 1 degrees of freedom)."""
+
     var_node_mean = s_between ** 2 + s_within ** 2 / runs
     for n in range(2, 10001):
         if stats.t.ppf(0.975, n - 1) * np.sqrt(var_node_mean / n) <= target * abs(mean):
@@ -178,7 +151,5 @@ def main():
     for k in (1, 2, 3):
         print(f"{k} run(s) per node: " + ", ".join(
             f"{100 * tg:g} % -> {nodes_needed(mean, s_w, s_b, k, tg)}" for tg in TARGETS))
-
-
 if __name__ == "__main__":
     main()

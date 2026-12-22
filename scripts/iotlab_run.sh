@@ -1,7 +1,6 @@
-#!/usr/bin/env bash
-# Runs firmwares one after the other on one free Grenoble M3: flash, record the serial
-# port until a line matches the done pattern, next one. The node is freed at the end.
-# usage: scripts/iotlab_run.sh <output folder> <done pattern> <firmware.elf>...
+
+
+
 OUT=$1
 DONE=$2
 shift 2
