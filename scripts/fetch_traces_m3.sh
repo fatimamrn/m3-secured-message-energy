@@ -1,4 +1,4 @@
-
+#!/usr/bin/env bash
 set -o pipefail
 [ -n "$1" ] || { echo "usage: scripts/fetch_traces_m3.sh <results folder>"; exit 1; }
 OUT=$(realpath "$1") || exit 1

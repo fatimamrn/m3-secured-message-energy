@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
 PAIRS=${PAIRS:?give PAIRS, such as "271:283 129:152 164:141 33:39"}

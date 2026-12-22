@@ -1,4 +1,4 @@
-
+#!/usr/bin/env bash
 
 set -o pipefail
 cd "$(dirname "$(readlink -f "$0")")/.." && source .venv/bin/activate
