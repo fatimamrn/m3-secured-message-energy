@@ -1,0 +1,12 @@
+# the application includes aead.h from here
+USEMODULE_INCLUDES_aead := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_aead)
+
+# aead.c builds only the algorithms named in AEAD_ALGS (Makefile.dep)
+CFLAGS += $(if $(filter aes128_ccm,$(AEAD_ALGS)),-DAEAD_WITH_AES128_CCM=1)
+CFLAGS += $(if $(filter aes256_ccm,$(AEAD_ALGS)),-DAEAD_WITH_AES256_CCM=1)
+CFLAGS += $(if $(filter ascon,$(AEAD_ALGS)),-DAEAD_WITH_ASCON=1)
+CFLAGS += $(if $(filter ascon_masked,$(AEAD_ALGS)),-DAEAD_WITH_ASCON_MASKED=1)
+CFLAGS += $(if $(filter chacha20_poly1305,$(AEAD_ALGS)),-DAEAD_WITH_CHACHA20_POLY1305=1)
+# AES under CCM from firmware/common/aes_cm3 instead of RIOT's (Makefile.dep)
+CFLAGS += $(if $(filter cm3,$(AES_IMPL)),-DAEAD_AES_CM3=1)

@@ -1,0 +1,3 @@
+# the application includes radio_link.h from here
+USEMODULE_INCLUDES_radio_link := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_radio_link)

@@ -1,0 +1,56 @@
+idle parts of 30 s, STOP parts of 60 s, 3 per node, trim 5%
+m3-105: 3 STOP parts found, 0 broken lines
+  part 1: idle  81.475 mW | STOP  28.472 mW for  61.0 s | idle  81.442 mW | gap  52.987 mW
+  part 2: idle  81.443 mW | STOP  28.481 mW for  60.9 s | idle  81.441 mW | gap  52.961 mW
+  part 3: idle  81.441 mW | STOP  28.460 mW for  61.0 s | idle  81.433 mW | gap  52.977 mW
+m3-109: 3 STOP parts found, 0 broken lines
+  part 1: idle  79.024 mW | STOP  28.463 mW for  61.0 s | idle  79.023 mW | gap  50.560 mW
+  part 2: idle  79.023 mW | STOP  28.464 mW for  61.0 s | idle  79.023 mW | gap  50.559 mW
+  part 3: idle  79.023 mW | STOP  28.460 mW for  61.0 s | idle  79.023 mW | gap  50.563 mW
+m3-123: 3 STOP parts found, 0 broken lines
+  part 1: idle  80.863 mW | STOP  28.392 mW for  60.9 s | idle  80.855 mW | gap  52.467 mW
+  part 2: idle  80.855 mW | STOP  28.393 mW for  61.0 s | idle  80.855 mW | gap  52.462 mW
+  part 3: idle  80.855 mW | STOP  28.351 mW for  61.0 s | idle  80.855 mW | gap  52.504 mW
+m3-131: 3 STOP parts found, 0 broken lines
+  part 1: idle  83.460 mW | STOP  30.779 mW for  61.0 s | idle  83.424 mW | gap  52.663 mW
+  part 2: idle  83.424 mW | STOP  30.775 mW for  61.0 s | idle  83.421 mW | gap  52.648 mW
+  part 3: idle  83.421 mW | STOP  30.766 mW for  61.0 s | idle  83.420 mW | gap  52.655 mW
+m3-231: 3 STOP parts found, 0 broken lines
+  part 1: idle  78.393 mW | STOP  27.363 mW for  61.0 s | idle  78.341 mW | gap  51.004 mW
+  part 2: idle  78.341 mW | STOP  27.359 mW for  60.9 s | idle  78.334 mW | gap  50.978 mW
+  part 3: idle  78.334 mW | STOP  27.359 mW for  61.0 s | idle  78.342 mW | gap  50.979 mW
+
+over 5 nodes (one mean per node): mean, SD, 95 % half-width
+  idle (Sleep)       80.620 mW  SD  2.021  +/-  2.510
+  STOP               28.689 mW  SD  1.255  +/-  1.559
+  gap idle - STOP    51.931 mW  SD  1.082  +/-  1.343
+
+energy above STOP = energy above Sleep + 51.93 mW x T_op, medium messages:
+  P1 R1:   309.6 uJ above Sleep, + 352.8 uJ (114.0%) over T_op   6.79 ms
+  P1 R2:   281.8 uJ above Sleep, + 352.9 uJ (125.2%) over T_op   6.79 ms
+  P1 R3:   273.6 uJ above Sleep, + 342.7 uJ (125.3%) over T_op   6.60 ms
+  P1 R4:   238.9 uJ above Sleep, + 354.0 uJ (148.2%) over T_op   6.82 ms
+  P2 R1:   278.4 uJ above Sleep, + 330.3 uJ (118.7%) over T_op   6.36 ms
+  P2 R2:   250.5 uJ above Sleep, + 330.2 uJ (131.8%) over T_op   6.36 ms
+  P2 R3:   242.1 uJ above Sleep, + 319.9 uJ (132.1%) over T_op   6.16 ms
+  P2 R4:   207.0 uJ above Sleep, + 331.1 uJ (160.0%) over T_op   6.38 ms
+  P3 R1:   281.4 uJ above Sleep, + 332.7 uJ (118.2%) over T_op   6.41 ms
+  P3 R2:   253.5 uJ above Sleep, + 332.5 uJ (131.2%) over T_op   6.40 ms
+  P3 R3:   245.2 uJ above Sleep, + 322.3 uJ (131.5%) over T_op   6.21 ms
+  P3 R4:   210.1 uJ above Sleep, + 333.3 uJ (158.7%) over T_op   6.42 ms
+  P4 R1:   287.8 uJ above Sleep, + 335.5 uJ (116.5%) over T_op   6.46 ms
+  P4 R2:   260.0 uJ above Sleep, + 335.5 uJ (129.0%) over T_op   6.46 ms
+  P4 R3:   251.6 uJ above Sleep, + 325.1 uJ (129.2%) over T_op   6.26 ms
+  P4 R4:   216.4 uJ above Sleep, + 336.2 uJ (155.3%) over T_op   6.47 ms
+  P5 R1:   328.1 uJ above Sleep, + 366.6 uJ (111.8%) over T_op   7.06 ms
+  P5 R2:   300.4 uJ above Sleep, + 366.9 uJ (122.1%) over T_op   7.06 ms
+  P5 R3:   292.5 uJ above Sleep, + 356.9 uJ (122.0%) over T_op   6.87 ms
+  P5 R4:   257.8 uJ above Sleep, + 368.4 uJ (142.9%) over T_op   7.09 ms
+  P6 R1:   328.4 uJ above Sleep, + 365.6 uJ (111.3%) over T_op   7.04 ms
+  P6 R2:   300.6 uJ above Sleep, + 365.6 uJ (121.6%) over T_op   7.04 ms
+  P6 R3:   292.7 uJ above Sleep, + 355.6 uJ (121.5%) over T_op   6.85 ms
+  P6 R4:   257.8 uJ above Sleep, + 366.8 uJ (142.3%) over T_op   7.06 ms
+  P7 R1:   284.8 uJ above Sleep, + 333.2 uJ (117.0%) over T_op   6.42 ms
+  P7 R2:   257.0 uJ above Sleep, + 333.3 uJ (129.7%) over T_op   6.42 ms
+  P7 R3:   248.6 uJ above Sleep, + 322.8 uJ (129.9%) over T_op   6.22 ms
+  P7 R4:   213.4 uJ above Sleep, + 333.9 uJ (156.5%) over T_op   6.43 ms

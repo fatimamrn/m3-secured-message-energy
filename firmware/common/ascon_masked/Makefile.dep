@@ -1,0 +1,5 @@
+# the masks come from Fortuna, one request per operation
+USEMODULE += mask_pool
+
+# inline assembly written for ARMv6/ARMv7
+FEATURES_REQUIRED += arch_arm

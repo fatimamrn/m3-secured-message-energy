@@ -1,0 +1,8 @@
+# runs and outputs of the scripts
+results/
+out/
+# Python
+.venv/
+__pycache__/
+# RIOT builds
+firmware/**/bin/

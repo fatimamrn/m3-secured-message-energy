@@ -1,0 +1,2 @@
+# messages are opened with the common AEAD interface
+USEMODULE += aead

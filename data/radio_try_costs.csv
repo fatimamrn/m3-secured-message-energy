@@ -1,0 +1,9 @@
+setting,power,batch,frame,e_ok_uj,e_fail_uj,t_ok_us,t_fail_us,perfect_nodes,dead_nodes,from
+R1,+3dBm,1,40B,147.15,147.15,3861.2,3861.2,m3-129 m3-25 m3-33,m3-148,"small messages: (dead - perfect) / 4, a failed try taken as costly as a good one"
+R1,+3dBm,1,104B,248.63,241.74,5999.9,5926.4,m3-129 m3-25 m3-33,m3-148,"perfect large - medium - sealing over 12 frames, same nodes; dead medium"
+R2,0dBm,1,40B,133.87,133.87,3860.9,3860.9,m3-129 m3-25 m3-33,m3-148 m3-164,"small messages: (dead - perfect) / 4, a failed try taken as costly as a good one"
+R2,0dBm,1,104B,221.95,215.08,6000.7,5926.7,m3-129 m3-25 m3-33,m3-148 m3-164,"perfect large - medium - sealing over 12 frames, same nodes; dead medium"
+R3,0dBm,4,40B,134.37,134.37,3999.4,3999.4,m3-129 m3-25 m3-33,m3-148 m3-164,"small messages: (dead - perfect) / 4, a failed try taken as costly as a good one"
+R3,0dBm,4,104B,222.77,215.76,6188.5,6075.6,m3-129 m3-25 m3-33,m3-148 m3-164,"perfect large - medium - sealing over 12 frames, same nodes; dead medium"
+R4,-7dBm,8,40B,117.62,117.62,4098.9,4098.9,m3-25 m3-33,m3-148 m3-164 m3-271,"small messages: (dead - perfect) / 4, a failed try taken as costly as a good one"
+R4,-7dBm,8,104B,189.44,181.84,6368.0,6191.5,m3-25 m3-33,m3-148 m3-164 m3-271,"perfect large - medium - sealing over 12 frames, same nodes; dead medium"

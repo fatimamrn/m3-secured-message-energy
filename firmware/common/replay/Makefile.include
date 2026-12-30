@@ -1,0 +1,3 @@
+# the application includes replay.h from here
+USEMODULE_INCLUDES_replay := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_replay)

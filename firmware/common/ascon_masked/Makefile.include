@@ -1,0 +1,3 @@
+# the application includes api.h and crypto_aead.h from here
+USEMODULE_INCLUDES_ascon_masked := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_ascon_masked)

@@ -1,0 +1,3 @@
+# X25519 and Ed25519 from Monocypher, HKDF-SHA256 and SHA-256 from TinyCrypt
+USEPKG += monocypher
+USEPKG += tinycrypt

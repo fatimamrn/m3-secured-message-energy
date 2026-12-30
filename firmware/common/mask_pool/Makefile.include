@@ -1,0 +1,3 @@
+# randombytes.h of the masked Ascon includes mask_pool.h from here
+USEMODULE_INCLUDES_mask_pool := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_mask_pool)

@@ -1,0 +1,2 @@
+# inline assembly written for ARMv7-M
+FEATURES_REQUIRED += arch_arm

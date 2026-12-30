@@ -1,0 +1,4 @@
+# HKDF-SHA256 from TinyCrypt, with RIOT's patch
+USEPKG += tinycrypt
+# crypto_secure_wipe
+USEMODULE += crypto

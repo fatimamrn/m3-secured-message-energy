@@ -1,0 +1,8 @@
+# the application includes nonce.h from here
+USEMODULE_INCLUDES_nonce := $(LAST_MAKEFILEDIR)
+USEMODULE_INCLUDES += $(USEMODULE_INCLUDES_nonce)
+
+# FlashDB partition at the start of MTD_0 (external flash on iotlab-m3):
+# two 4 KiB sectors, the smallest FlashDB accepts, as in RIOT's tests/pkg/flashdb_mtd
+CFLAGS += -DFAL_PART0_LABEL=\"nonce\"
+CFLAGS += -DFAL_PART0_LENGTH=8192

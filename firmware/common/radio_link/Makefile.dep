@@ -1,0 +1,6 @@
+# the radio of the IoT-LAB M3, driven through RIOT's radio HAL (as tests/net/ieee802154_hal)
+USEMODULE += at86rf231
+# MAC header helpers (ieee802154_set_frame_hdr, ieee802154_get_frame_hdr_len)
+USEMODULE += ieee802154
+# the radio driver runs its interrupt work in the event thread
+USEMODULE += event_thread
